@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.0.1](https://github.com/zerobertoo/r6operators/compare/v2.0.0...v2.0.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump cross-spawn from 7.0.6 to 7.1.2 ([#58](https://github.com/zerobertoo/r6operators/issues/58)) ([c0c51c1](https://github.com/zerobertoo/r6operators/commit/c0c51c148ebb59fa0ae27d7caf20bc3893ea84f6))
+* **deps:** bump es-toolkit from 1.52.0 to 1.54.0 ([#59](https://github.com/zerobertoo/r6operators/issues/59)) ([fbf35db](https://github.com/zerobertoo/r6operators/commit/fbf35db0d964a236b04eacf7614a43c89ed53f37))
+* **deps:** bump fast-uri from 3.1.8 to 3.1.9 ([#54](https://github.com/zerobertoo/r6operators/issues/54)) ([ed9ce78](https://github.com/zerobertoo/r6operators/commit/ed9ce78eb2970961fc1b549b15172c3c56be6fea))
+* **deps:** bump handlebars from 4.7.9 to 4.7.10 ([#53](https://github.com/zerobertoo/r6operators/issues/53)) ([4815e88](https://github.com/zerobertoo/r6operators/commit/4815e882bc953facd85ec8cb50890560435bd519))
+* **deps:** bump serialize-javascript from 7.1.2 to 7.1.4 ([#55](https://github.com/zerobertoo/r6operators/issues/55)) ([54bb312](https://github.com/zerobertoo/r6operators/commit/54bb312e383120552c50a8805cde5109492912f6))
+* **deps:** bump terser from 5.51.2 to 5.51.4 ([#57](https://github.com/zerobertoo/r6operators/issues/57)) ([0360b90](https://github.com/zerobertoo/r6operators/commit/0360b903d6674c0ee4fb577de12b948d75d9113e))
+* **deps:** bump undici from 7.30.0 to 7.30.1 ([#56](https://github.com/zerobertoo/r6operators/issues/56)) ([6c9d398](https://github.com/zerobertoo/r6operators/commit/6c9d3986f905b94de4b25440370954e1241307ad))
+
 ## [2.0.0](https://github.com/zerobertoo/r6operators/compare/v1.4.0...v2.0.0) (2026-10-01)
 
 
