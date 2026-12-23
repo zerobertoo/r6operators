@@ -7,16 +7,13 @@ updates:
     # 0 = only security PRs (security updates ignore this limit)
     open-pull-requests-limit: 0
     commit-message:
-      prefix: "fix"
+      # no runtime dependencies: "fix" would make release-please cut empty releases
+      prefix: "chore"
       include: "scope"
-  - package-ecosystem: "npm"
-    directory: "/packages/react"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 0
-    commit-message:
-      prefix: "fix"
-      include: "scope"
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
