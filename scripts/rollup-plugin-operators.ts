@@ -1,5 +1,4 @@
 import path from "path"
-import * as cheerio from "cheerio"
 import stringifyObject from "stringify-object"
 import { promises as fs } from "fs"
 import type { Plugin } from "rollup"
@@ -39,6 +38,20 @@ const getPrice = (seasonId: number, lastSeasonId: number) => {
   return seasonId === 0 ? { renown: 1000, r6credits: 0 } : result
 }
 
+/** Espera a saída do SVGO: um único elemento <svg> raiz, com atributos entre aspas duplas */
+function splitSvg(svg: string) {
+  const root = /^<svg([^>]*)>(.*)<\/svg>\s*$/s.exec(svg)
+  if (!root) throw new Error("Unexpected SVG structure")
+
+  const attributes = Object.fromEntries(
+    Array.from(root[1]!.matchAll(/([^\s=]+)="([^"]*)"/g), ([, name, value]) => [name!, value!]),
+  )
+  // o dist sempre publicou as tags com fechamento explícito
+  const contents = root[2]!.replaceAll(/<([\w:-]+)([^>]*?)\/>/g, "<$1$2></$1>")
+
+  return { attributes, contents }
+}
+
 export function r6operatorsPlugin(): Plugin {
   const moduleCache = new Map<string, string>()
   let operatorNames: string[] = []
@@ -61,11 +74,11 @@ export function r6operatorsPlugin(): Plugin {
 
           const svgPath = path.resolve(`${TEMP_DIR}/svg/${op}.svg`)
           const svg = await fs.readFile(svgPath, "utf8")
-          const $ = cheerio.load(svg)
+          const { attributes, contents } = splitSvg(svg)
           const svgData = {
-            contents: $("svg").html(),
+            contents,
             attributes: {
-              ...$("svg").get(0)!.attribs,
+              ...attributes,
               class: `r6operators r6operators-${op}`,
             },
           }
